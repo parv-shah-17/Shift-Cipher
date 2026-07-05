@@ -3,14 +3,24 @@ import streamlit as st
 def encrypt(text, shift):
     encrypted_text = ""
     for char in text:
-        encrypted_char = chr((ord(char) + shift) % 0x110000)
+        if char.isupper():
+            encrypted_char = chr((ord(char) - 65 + shift) % 26 + 65)
+        elif char.islower():
+            encrypted_char = chr((ord(char) - 97 + shift) % 26 + 97)
+        else:
+            encrypted_char = char
         encrypted_text += encrypted_char
     return encrypted_text
 
 def decrypt(text, shift):
     decrypted_text = ""
     for char in text:
-        decrypted_char = chr((ord(char) - shift) % 0x110000)
+        if char.isupper():
+            decrypted_char = chr((ord(char) - 65 - shift) % 26 + 65)
+        elif char.islower():
+            decrypted_char = chr((ord(char) - 97 - shift) % 26 + 97)
+        else:
+            decrypted_char = char
         decrypted_text += decrypted_char
     return decrypted_text
 
